@@ -1,0 +1,12 @@
+# Local imports and private listening-history exports
+*.zip
+StreamingHistory*.json
+Streaming_History*.json
+my_spotify_data*.json
+
+# Local PDF page renders and temporary files
+/tmp/
+
+# Local environment files
+.env
+.env.*
