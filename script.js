@@ -82,7 +82,7 @@ async function readSpotifyZip(file) {
     const name = new TextDecoder().decode(bytes.subarray(cursor + 46, cursor + 46 + nameLength));
     cursor += 46 + nameLength + extraLength + commentLength;
     const lowerName = name.toLowerCase();
-    if (!lowerName.endsWith('.json') || lowerName.includes('/video/')) continue;
+    if (!lowerName.endsWith('.json') || lowerName.includes('video')) continue;
     if (flags & 1) throw new Error('ZIP 內含加密檔案，無法在本機網頁讀取。');
     expandedBytes += uncompressedSize;
     if (expandedBytes > 150 * 1024 * 1024) throw new Error('ZIP 解壓後超過 150 MB，為保護裝置暫不匯入。');
