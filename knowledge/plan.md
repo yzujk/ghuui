@@ -13,21 +13,21 @@
 
 ## 目前狀態
 
-**階段：本機 ZIP/JSON 匯入版已完成；Pages workflow 已備妥，遠端 repository 尚未建立或發布。**
+**階段：網站已發布至 GitHub Pages，部署 workflow 成功。**
 
 目前頁面可匯入 Spotify Extended Streaming History ZIP 或 JSON，並在瀏覽器記憶體中計算年度聆聽時間、藝人排行（每位藝人的聆聽分鐘與播放紀錄次數）、歌曲排行及月度趨勢。ZIP 匯入只讀取音訊歷史，略過影片與說明文件。未匯入前顯示示範資料；年份切換只會切到匯入檔案中存在的年份。
 
 匯入資料只由瀏覽器 File API 在本機讀取，無伺服器上傳流程；Content Security Policy 設定 `connect-src 'none'`，且已移除第三方字型載入。資料不寫入瀏覽器儲存空間，重新整理或關閉頁面後即清除。分享按鈕僅複製頁面網址，不會分享聆聽紀錄。
 
-原型檔案：
+正式程式碼放在 [GitHub 專案](https://github.com/yzujk/ghuui)。GitHub Actions 首次 Pages 部署成功，正式網址為 `https://yzujk.github.io/ghuui/`。原型檔案：
 
 - `index.html`：頁面結構與示範內容
 - `styles.css`：視覺樣式與響應式版面
 - `script.js`：年份切換、導覽狀態與複製分享連結
-- `.github/workflows/pages.yml`：GitHub Pages 靜態網站部署流程
+- `.github/workflows/pages.yml`：GitHub Pages 靜態網站部署流程（已由 main 分支推送觸發）
 - `README.md`：本機預覽、Pages 部署與隱私說明
 
-已用本機提供的 Spotify 匯出 ZIP 做匯入煙霧檢查，確認音訊 JSON 可解析、影片 JSON 會略過，且年月統計依 Spotify 的 UTC 時間欄位計算。未輸出歌曲/藝人明細，也未把原始資料複製進專案。其他匯出格式尚未支援。GitHub Pages workflow 已準備，但遠端 repository 尚未建立、推送或發布。
+已用本機提供的 Spotify 匯出 ZIP 做匯入煙霧檢查，確認音訊 JSON 可解析、影片 JSON 會略過，且年月統計依 Spotify 的 UTC 時間欄位計算。未輸出歌曲/藝人明細，也未把原始資料複製進專案。其他匯出格式尚未支援。GitHub Actions run #1 已成功部署 Pages，部署摘要提供正式網址。GitHub Actions 顯示 Node.js 20 deprecated 警告，暫不影響部署。
 
 ## 路線圖
 
@@ -76,8 +76,8 @@
 
 #### 第四階段：發布準備
 
-- [ ] 建立 `yzujk/spotify-yearly-listening` repository、推送專案並確認 GitHub Pages workflow 成功部署。
-- [ ] 確認正式網址與必要環境設定。
+- [x] 建立/選定 `yzujk/ghuui` repository 並推送專案。
+- [x] 確認 GitHub Pages workflow 成功部署，正式網址為 `https://yzujk.github.io/ghuui/`。
 - [ ] 撰寫資料來源、隱私與使用說明。
 - [ ] 以不同年份、不同資料量及不同螢幕尺寸檢查完整體驗。
 - [ ] 確認分享連結不會意外公開使用者不想公開的聆聽紀錄。
