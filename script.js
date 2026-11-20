@@ -1,5 +1,6 @@
 const yearLabel = document.querySelector('#yearLabel');
 const historyFiles = document.querySelector('#historyFiles');
+const importLabel = document.querySelector('#importLabel');
 const importStatus = document.querySelector('#importStatus');
 const prevYear = document.querySelector('#prevYear');
 const nextYear = document.querySelector('#nextYear');
@@ -9,6 +10,12 @@ let year = 2024;
 prevYear.addEventListener('click', () => moveYear(-1));
 nextYear.addEventListener('click', () => moveYear(1));
 historyFiles.addEventListener('change', importHistoryFiles);
+importLabel.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    historyFiles.click();
+  }
+});
 
 function moveYear(direction) {
   const years = [...new Set(importedRecords.map(record => record.date.getUTCFullYear()))].sort((a, b) => a - b);
@@ -46,7 +53,10 @@ async function importHistoryFiles(event) {
     importedRecords.splice(0, importedRecords.length, ...records);
     const years = [...new Set(importedRecords.map(record => record.date.getUTCFullYear()))].sort((a, b) => a - b);
     setYear(years[years.length - 1]);
-    importStatus.textContent = `已在本機讀取 ${files.length} 個檔案、${records.length.toLocaleString()} 筆播放紀錄。資料未上傳，關閉或重新整理頁面後即清除。`;
+    const timestamps = records.map(record => record.date.getTime());
+    const coverageStart = new Date(Math.min(...timestamps));
+    const coverageEnd = new Date(Math.max(...timestamps));
+    importStatus.textContent = `已在本機讀取 ${files.length} 個檔案、${records.length.toLocaleString()} 筆播放紀錄（${formatUTCDate(coverageStart)} 至 ${formatUTCDate(coverageEnd)}）。資料未上傳，關閉或重新整理頁面後即清除。`;
   } catch (error) {
     importStatus.textContent = error instanceof SyntaxError
       ? '無法讀取這個檔案。請選擇 Spotify Extended Streaming History ZIP 或 JSON。'
@@ -251,6 +261,10 @@ function formatDuration(ms) {
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
   return hours ? `${hours} 小時 ${rest} 分` : `${rest} 分鐘`;
+}
+
+function formatUTCDate(date) {
+  return date.toISOString().slice(0, 10);
 }
 
 function monthName(month) {

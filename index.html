@@ -22,9 +22,9 @@
         <div class="eyebrow"><span class="live-dot"></span> YOUR YEAR IN SOUND <span class="eyebrow-year">2024</span></div>
         <h1>這一年，<br /><span>你聽見了</span><br /><em>自己的節奏。</em></h1>
         <p class="hero-sub">把 2024 年，收藏成一段只屬於你的聲音記憶。</p>
-        <label class="import-button" for="historyFiles"><span>＋</span> 匯入 Spotify 聆聽紀錄</label>
+        <label class="import-button" id="importLabel" for="historyFiles" role="button" tabindex="0" aria-keyshortcuts="Enter Space" aria-describedby="privacyNote importStatus"><span>＋</span> 匯入 Spotify 聆聽紀錄</label>
         <input id="historyFiles" type="file" accept=".zip,application/zip,.json,application/json" multiple hidden />
-        <p class="privacy-note"><span>🔒</span> 檔案只在本機讀取，不會上傳。統計只使用日期、播放時間、藝人與歌曲；帳號及 IP 等欄位不納入報告。重新整理後即清除。</p>
+        <p class="privacy-note" id="privacyNote"><span>🔒</span> 檔案只在本機讀取，不會上傳。統計只使用日期、播放時間、藝人與歌曲；帳號及 IP 等欄位不納入報告。重新整理後即清除。</p>
         <p class="import-status" id="importStatus" role="status" aria-live="polite">目前顯示示範資料。可匯入 Spotify Extended Streaming History ZIP 或 JSON。</p>
         <div class="year-switch" role="group" aria-label="選擇年份"><button aria-label="上一年" id="prevYear" disabled>←</button><span id="yearLabel">2024</span><button aria-label="下一年" id="nextYear" disabled>→</button></div>
       </div>
