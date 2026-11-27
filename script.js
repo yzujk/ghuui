@@ -5,7 +5,7 @@ const importStatus = document.querySelector('#importStatus');
 const prevYear = document.querySelector('#prevYear');
 const nextYear = document.querySelector('#nextYear');
 const importedRecords = [];
-let year = 2024;
+let year = 2026;
 
 prevYear.addEventListener('click', () => moveYear(-1));
 nextYear.addEventListener('click', () => moveYear(1));
