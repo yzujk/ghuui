@@ -223,6 +223,7 @@ function renderTracks(tracks) {
 
 function renderMonthlyChart(months) {
   const max = Math.max(1, ...months);
+  const hasData = months.some(value => value > 0);
   const maxMinutes = Math.ceil(max / 60000 / 500) * 500 || 500;
   const axisLabels = [...document.querySelectorAll('.y-labels span')];
   axisLabels.forEach((label, index) => {
@@ -233,12 +234,14 @@ function renderMonthlyChart(months) {
   const line = `M${points.map(point => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(' L')}`;
   document.querySelector('.chart-line').setAttribute('d', line);
   document.querySelector('.chart-area').setAttribute('d', `${line} L1000,240 L0,240 Z`);
-  const peakIndex = months.indexOf(max);
+  const peakIndex = hasData ? months.indexOf(max) : 0;
   const peak = points[peakIndex];
   const marker = document.querySelector('.chart-point');
+  marker.style.display = hasData ? '' : 'none';
   marker.setAttribute('cx', peak.x.toFixed(1));
   marker.setAttribute('cy', peak.y.toFixed(1));
   const tooltip = document.querySelector('#chartTooltip');
+  tooltip.hidden = !hasData;
   tooltip.style.left = `${Math.min(78, Math.max(2, peakIndex / 11 * 100))}%`;
   tooltip.querySelector('small').textContent = `${String(peakIndex + 1).padStart(2, '0')} / ${monthName(peakIndex + 1).toUpperCase()}`;
   tooltip.querySelector('strong').innerHTML = `${Math.round(max / 60000).toLocaleString()} <i>分鐘</i>`;
