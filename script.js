@@ -1,6 +1,6 @@
 const yearLabel = document.querySelector('#yearLabel');
 const historyFiles = document.querySelector('#historyFiles');
-const importLabel = document.querySelector('#importLabel');
+const importButton = document.querySelector('#importButton');
 const importStatus = document.querySelector('#importStatus');
 const prevYear = document.querySelector('#prevYear');
 const nextYear = document.querySelector('#nextYear');
@@ -10,12 +10,7 @@ let year = 2024;
 prevYear.addEventListener('click', () => moveYear(-1));
 nextYear.addEventListener('click', () => moveYear(1));
 historyFiles.addEventListener('change', importHistoryFiles);
-importLabel.addEventListener('keydown', event => {
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault();
-    historyFiles.click();
-  }
-});
+importButton.addEventListener('click', () => historyFiles.click());
 
 function moveYear(direction) {
   const years = [...new Set(importedRecords.map(record => record.date.getUTCFullYear()))].sort((a, b) => a - b);
@@ -234,6 +229,7 @@ function renderMonthlyChart(months) {
     label.textContent = Math.round(maxMinutes * (1 - index / (axisLabels.length - 1))).toLocaleString();
   });
   const points = months.map((ms, index) => ({ x: index * (1000 / 11), y: 205 - ms / max * 165 }));
+  document.querySelector('.chart-svg').setAttribute('aria-label', `${year} 年每月聆聽時間折線圖。${months.map((ms, index) => `${index + 1} 月 ${Math.round(ms / 60000).toLocaleString()} 分鐘`).join('、')}`);
   const line = `M${points.map(point => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(' L')}`;
   document.querySelector('.chart-line').setAttribute('d', line);
   document.querySelector('.chart-area').setAttribute('d', `${line} L1000,240 L0,240 Z`);
