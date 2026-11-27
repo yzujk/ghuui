@@ -10,5 +10,6 @@ button:disabled:focus-visible{outline-color:var(--paper)}
 .nav-links a{color:#b0b1a8}
 .chart-average,.chart-months,.y-labels{color:#a5a69d}
 .import-status{color:#b4b5ac}
+.chart-tooltip[hidden]{display:none}
 @media(max-width:650px){.share-button{flex-shrink:0;width:40px;height:40px;padding:0;font-size:0;white-space:nowrap}.track-head,.chart-months{font-size:8px}.y-labels{font-size:8px}.closing-footer{font-size:7px}}
 @media(max-width:380px){.hero h1{font-size:50px}.track-title strong{font-size:11px}.track-duration{font-size:10px}}
