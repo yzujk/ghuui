@@ -47,6 +47,10 @@
 - [x] 設定禁止頁面網路連線的 Content Security Policy，移除第三方字型請求，不保存匯入紀錄。
 - [x] 加入 GitHub Pages Actions workflow 與部署說明。
 
+### 待確認的匯入需求
+
+- [ ] 取得使用者指出的非 Spotify Extended Streaming History 檔案來源與欄位，再評估加入本機解析器；維持不將聆聽資料傳到伺服器的隱私邊界。
+
 ### 待完成
 
 #### 第一階段：定義資料與使用情境

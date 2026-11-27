@@ -39,8 +39,14 @@ async function importHistoryFiles(event) {
   try {
     const parsedFiles = [];
     for (const file of files) {
-      if (/\.zip$/i.test(file.name)) parsedFiles.push(...await readSpotifyZip(file));
-      else parsedFiles.push(JSON.parse(await file.text()));
+      if (/\.zip$/i.test(file.name)) {
+        parsedFiles.push(...await readSpotifyZip(file));
+      } else if (/\.json$/i.test(file.name)) {
+        try { parsedFiles.push(JSON.parse(await file.text())); }
+        catch { throw new Error(`JSON 格式無法讀取：${file.name}。請重新下載 Spotify Extended Streaming History 匯出檔。`); }
+      } else {
+        throw new Error(`不支援這種檔案：${file.name}。請選擇 Spotify Extended Streaming History ZIP 或 JSON。`);
+      }
     }
     const rows = parsedFiles.flatMap(file => collectEntries(file));
     const records = rows.map(normalizeRecord).filter(Boolean);
@@ -98,10 +104,17 @@ async function readSpotifyZip(file) {
     const compressed = bytes.subarray(dataOffset, dataOffset + compressedSize);
     let content;
     if (method === 0) content = compressed;
-    else if (method === 8 && typeof DecompressionStream !== 'undefined') {
-      const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-      content = new Uint8Array(await new Response(stream).arrayBuffer());
-    } else throw new Error('瀏覽器不支援此 ZIP 壓縮方式。請先在電腦解壓，再匯入其中的 JSON 檔。');
+    else if (method === 8) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('目前瀏覽器無法解壓縮 ZIP。請改用最新版 Chrome 或 Edge，或先解壓 ZIP 後選擇其中的音訊 JSON 檔。');
+      }
+      try {
+        const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        content = new Uint8Array(await new Response(stream).arrayBuffer());
+      } catch {
+        throw new Error(`ZIP 內檔案解壓失敗：${name}。請重新下載匯出檔，或先解壓後匯入音訊 JSON。`);
+      }
+    } else throw new Error(`瀏覽器不支援 ZIP 壓縮方式 ${method}。請先解壓 ZIP，再匯入其中的音訊 JSON 檔。`);
     try { jsonFiles.push(JSON.parse(new TextDecoder().decode(content))); }
     catch { throw new Error(`ZIP 內的 JSON 格式有誤：${name}`); }
   }
